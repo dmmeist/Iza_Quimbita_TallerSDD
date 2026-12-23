@@ -1,17 +1,19 @@
 # HU-02 · Cancelar una reserva
 
-**Como** [COMPLETAR: quién] **quiero** [COMPLETAR: qué] **para** [COMPLETAR: para qué].
+**Como** estudiante **quiero** cancelar una reserva de laboratorio **para** liberar el horario que ya no necesito utilizar.
 
 ## Criterios de aceptación
 
-- **CA-06 · Cancelación a tiempo.** Dado [COMPLETAR], cuando [COMPLETAR], entonces [COMPLETAR].
-  [NECESITA ACLARACIÓN: ¿con cuánta anticipación mínima se puede cancelar una reserva?]
-  [NECESITA ACLARACIÓN: después de cancelar, ¿qué pasa con el laboratorio y con el límite de reservas del estudiante?]
-- **CA-07 · Cancelación tardía.** Dado [COMPLETAR], cuando [COMPLETAR], entonces el sistema rechaza la cancelación con el mensaje «[COMPLETAR]».
-- **CA-08 · Reserva de otra persona.** Dado [COMPLETAR], cuando [COMPLETAR], entonces [COMPLETAR].
-  [NECESITA ACLARACIÓN: ¿puede un estudiante cancelar la reserva de otro? ¿Qué mensaje se muestra?]
-- **CA-09 · Reserva inexistente.** Dado [COMPLETAR], cuando [COMPLETAR], entonces el sistema rechaza la cancelación con el mensaje «[COMPLETAR]».
+- **CA-06 · Cancelación a tiempo.** Dado un estudiante con una reserva registrada a su nombre, cuando solicita cancelarla con al menos 1 hora de anticipación respecto al inicio de la reserva, entonces el sistema cancela la reserva, libera el laboratorio en ese horario y deja de contabilizarla dentro del límite de reservas del estudiante.
+
+- **CA-07 · Cancelación tardía.** Dado un estudiante con una reserva registrada a su nombre, cuando solicita cancelarla con menos de 1 hora de anticipación respecto al inicio de la reserva, entonces el sistema rechaza la cancelación con el mensaje «Solo se puede cancelar con al menos 1 hora de anticipación».
+
+- **CA-08 · Reserva de otra persona.** Dado una reserva registrada a nombre de otro estudiante, cuando un estudiante intenta cancelarla, entonces el sistema rechaza la operación con el mensaje «Solo quien hizo la reserva puede cancelarla».
+
+- **CA-09 · Reserva inexistente.** Dado un número de reserva que no corresponde a ninguna reserva registrada, cuando un estudiante solicita cancelarla, entonces el sistema rechaza la operación con el mensaje «La reserva no existe».
 
 ## Fuera de alcance
 
-- [COMPLETAR: algo que esta historia NO incluye]
+- Modificar una reserva existente.
+- Crear reservas recurrentes.
+- Reservar laboratorios para docentes.
